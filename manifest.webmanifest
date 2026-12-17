@@ -1,0 +1,20 @@
+{
+  "name": "Aeroleba · Planificador de vuelo",
+  "short_name": "Aeroleba",
+  "description": "Planificador de vuelo de Aeroleba, Escuela Andaluza de Pilotos.",
+  "lang": "es",
+  "dir": "ltr",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#002B4E",
+  "theme_color": "#002B4E",
+  "categories": ["education", "navigation", "utilities"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
