@@ -1,33 +1,17 @@
 {
- "name": "AEROLEBA · Planificador de vuelo",
- "short_name": "AEROLEBA",
- "description": "Planificación de vuelo VFR para pilotos y alumnos de AEROLEBA",
- "id": "./",
- "start_url": "./",
- "scope": "./",
- "display": "standalone",
- "orientation": "any",
- "background_color": "#002B4E",
- "theme_color": "#002B4E",
- "lang": "es",
- "icons": [
-  {
-   "src": "icon-192.png",
-   "sizes": "192x192",
-   "type": "image/png",
-   "purpose": "any"
-  },
-  {
-   "src": "icon-512.png",
-   "sizes": "512x512",
-   "type": "image/png",
-   "purpose": "any"
-  },
-  {
-   "src": "icon-maskable-512.png",
-   "sizes": "512x512",
-   "type": "image/png",
-   "purpose": "maskable"
-  }
- ]
+  "name": "AEROLEBA · Planificador de vuelo",
+  "short_name": "AEROLEBA",
+  "description": "Planificador de vuelo y gestión de perfiles de pilotos y aviones de la escuela AEROLEBA.",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#002B4E",
+  "theme_color": "#002B4E",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
 }

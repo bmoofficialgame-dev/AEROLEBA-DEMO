@@ -1059,6 +1059,10 @@ details.prof.is-off>summary b{text-decoration:line-through;text-decoration-color
 .udl-r .inp input,.udl-r .inp select,.prof-b .inp input,.prof-b .inp select{background-clip:padding-box}
 .f-date .inp input.cal-native{height:1px!important;width:1px!important;background:transparent!important;border:0!important}
 
+/* Barra inferior móvil eliminada */
+#bottombar,.bottombar{display:none!important}
+@media (max-width:900px){.wrap{padding-bottom:28px}}
+
 </style>
 </head>
 <body>
@@ -7123,9 +7127,9 @@ const MBC = (() => {
   function fromAc(a) {
     const mb = a.mb || {}, kind = { front: 'seat', pax: 'seat', bag: 'bag', fuel: 'fuel' };
     return {
-      wUnit: a.massUnit || 'kg', aUnit: a.armUnit || 'm', factor: '1', fuelType: 'avgas', dens: '',
+      wUnit: mb.envelope && mb.envelope.length >= 3 ? a.massUnit || 'kg' : 'lb', aUnit: mb.envelope && mb.envelope.length >= 3 ? a.armUnit || 'm' : 'in', factor: '1', fuelType: 'avgas', dens: '',
       bew: { w: numStr(mb.emptyMass), arm: numStr(mb.emptyArm), mom: '', factor: '1' }, envType: 'arm',
-      env: (mb.envelope && mb.envelope.length >= 3 ? mb.envelope : EXAMPLE.map(() => [null, null])).map(p => ({ w: numStr(p[1]), x: numStr(p[0]) })),
+      env: (mb.envelope && mb.envelope.length >= 3 ? mb.envelope : EXAMPLE.map(p => [p[1], p[0]])).map(p => ({ w: numStr(p[1]), x: numStr(p[0]) })),
       rows: [{ name: LX('Peso vacío básico', 'Basic empty weight'), type: 'bew', w: numStr(mb.emptyMass), arm: numStr(mb.emptyArm), mom: '', max: '' }]
         .concat((mb.stations || []).map(s => ({ name: _L(s.name), type: kind[s.kind] || 'other', w: '', arm: numStr(s.arm), mom: '', max: numStr(s.max), sid: s.id }))),
     };
@@ -7332,6 +7336,8 @@ const MBC = (() => {
   function mount(a, el) {
     ac = a; host = el; if (!host) return;
     d = ac.mbCfg && ac.mbCfg.draft ? JSON.parse(JSON.stringify(ac.mbCfg.draft)) : fromAc(ac);
+    /* Envolvente vacía: se parte de la del ejemplo (mismas esquinas, mismos números) para editarla */
+    if (!d.env || d.env.filter(p => String(p.w || '').trim() && String(p.x || '').trim()).length < 3) { d.env = EXAMPLE.map(p => ({ w: numStr(p[0]), x: numStr(p[1]) })); d.envType = 'arm'; if (!(ac.mb && ac.mb.envelope && ac.mb.envelope.length >= 3)) { d.wUnit = 'lb'; d.aUnit = 'in'; } }
     render();
     host.addEventListener('input', e => {
       const t = e.target; if (t.id === 'mbcOk') return recalc(); const p = t.dataset.mbp; if (!p) return;
@@ -8843,7 +8849,8 @@ const Cloud = (() => {
   /* ---------- Arranque ---------- */
   async function boot() {
     injectHeader();
-    if (C.sess && C.sess.exp && C.sess.exp < Date.now()) { C.sess = null; ls.del(K.sess); }
+    let expiredNote = '';
+    if (C.sess && C.sess.exp && C.sess.exp < Date.now()) { C.sess = null; ls.del(K.sess); expiredNote = LX('Han pasado 12 horas: vuelve a iniciar sesión.', '12 hours have passed: please sign in again.'); }
     if (C.sess) {
       applyRoleClass(); fixFlightRefs(); C.booted = true;
       setTimeout(() => { pull().then(() => kick()); }, 50);
@@ -8851,13 +8858,16 @@ const Cloud = (() => {
       stashLegacy();
       if (!localStorage.getItem(K.owner)) clearProfiles();
       applyRoleClass();
-      await loginGate();
+      await loginGate(expiredNote);
       C.booted = true;
     }
     window.addEventListener('online', () => { C.backoff = 0; kick(); pull(); });
     window.addEventListener('offline', () => setState('offline'));
     document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && Date.now() - C.lastPull > 20000) pull(); });
     setInterval(() => { if (document.visibilityState === 'visible' && Date.now() - C.lastPull > 85000) pull(); }, 30000);
+    /* A las 12 h hay que volver a entrar, aunque no haya conexión */
+    const expCheck = () => { if (C.sess && C.sess.exp && C.sess.exp < Date.now()) sessionLost(LX('Han pasado 12 horas: vuelve a iniciar sesión.', '12 hours have passed: please sign in again.')); };
+    setInterval(expCheck, 30000); document.addEventListener('visibilitychange', expCheck);
     paintState();
   }
 
