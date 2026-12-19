@@ -59,7 +59,7 @@ Hazlo con la cuenta de Google dedicada de la escuela:
 ## 3. Publicar una versión nueva de la app
 
 1. Sustituye `index.html` por el nuevo (mantén el nombre `index.html`).
-2. En `sw.js`, cambia `const VERSION = 'aeroleba-v1';` por `aeroleba-v2`, `v3`…
+2. En `sw.js`, cambia `const VERSION = PREFIJO + 'v1';` por `'v2'`, `'v3'`…
 3. Sube los cambios. Quien tenga la app instalada verá el aviso *«Hay una versión nueva»* y se aplicará al volver a abrirla.
 
 ## Privacidad

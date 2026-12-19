@@ -3,8 +3,9 @@
    - La página principal se pide primero a la red (así llegan las versiones nuevas)
      y, si no hay red, se sirve la copia guardada.
    - Nunca guarda las llamadas al servidor de Google ni a servicios externos.
-   Cambia VERSION cada vez que subas un index.html nuevo. */
-const VERSION = 'aeroleba-v1';
+   Cambia el número de VERSION cada vez que subas un index.html nuevo. */
+const PREFIJO = 'aeroleba-vuelo-';
+const VERSION = PREFIJO + 'v1';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'apple-touch-icon.png',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png'];
 
@@ -13,7 +14,7 @@ self.addEventListener('install', e => {
 });
 
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== VERSION).map(k => caches.delete(k))))
+  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k.startsWith(PREFIJO) && k !== VERSION).map(k => caches.delete(k))))
     .then(() => self.clients.claim()));
 });
 
